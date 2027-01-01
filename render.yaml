@@ -1,0 +1,15 @@
+# Render free plan. No card needed.
+services:
+  - type: web
+    name: npalert
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r backend/requirements-deploy.txt
+    startCommand: cd backend && python -m uvicorn npalert.api:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips '*' --log-level warning
+    healthCheckPath: /api/health
+    envVars:
+      - { key: PYTHON_VERSION, value: 3.12.8 }
+      - { key: NPALERT_SANDBOX, value: "1" }
+      - { key: NPALERT_SECURE_COOKIES, value: "1" }
+      - { key: NPALERT_DEMO_MODE, value: "1" }

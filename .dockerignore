@@ -1,0 +1,6 @@
+frontend/node_modules
+**/__pycache__
+backend/data/npalert.db*
+backend/data/boxes
+.git
+.env

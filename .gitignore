@@ -1,0 +1,9 @@
+node_modules
+__pycache__
+.pytest_cache
+backend/data/npalert.db*
+backend/data/boxes
+.env
+.DS_Store
+*.pdf
+*.pptx

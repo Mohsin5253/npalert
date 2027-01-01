@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/noto-sans-devanagari";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --sunken: #eef1f6; --line: #dfe4ec; --line-strong: #c4ccd9;
+  --ink: #101828; --soft: #5b6678; --faint: #667085;
+  --navy: #0b1426; --navy-2: #142238; --teal: #089e9a; --teal-ink: #067572; --teal-wash: #e3f4f3;
+  --ok: #0f9d6c; --ok-ink: #0a7350; --ok-wash: #e4f5ee;
+  --emerging: #e0a100; --emerging-ink: #8a5a00; --emerging-wash: #fdf3d9;
+  --high: #e2701a; --high-ink: #a8480a; --high-wash: #fdeadb;
+  --critical: #d92d20; --critical-ink: #b42318; --critical-wash: #fde8e6;
+  --s1: #089e9a; --s2: #3b5bdb; --s3: #c2570c; --s4: #7c3aed; --grid: #e7ebf1;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0a1120; --surface: #101c31; --sunken: #0c1628; --line: #22314b; --line-strong: #37496a;
+  --ink: #e8edf5; --soft: #a3b0c5; --faint: #8492aa;
+  --navy: #070d1a; --navy-2: #101c31; --teal: #1fb8b3; --teal-ink: #4fd0cb; --teal-wash: #10313a;
+  --ok: #2fbf8b; --ok-ink: #5fd6aa; --ok-wash: #11332d;
+  --emerging: #ecb22e; --emerging-ink: #f4c95d; --emerging-wash: #35301c;
+  --high: #ef8a3c; --high-ink: #f7a869; --high-wash: #3a2a20;
+  --critical: #f0594d; --critical-ink: #ff8f86; --critical-wash: #3d2028;
+  --s1: #0fa8a3; --s2: #6e8bff; --s3: #db7a2e; --s4: #a87bf0; --grid: #1c2a42;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-sunken: var(--sunken); --color-line: var(--line); --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink); --color-soft: var(--soft); --color-faint: var(--faint);
+  --color-navy: var(--navy); --color-navy-2: var(--navy-2); --color-teal: var(--teal); --color-teal-ink: var(--teal-ink); --color-teal-wash: var(--teal-wash);
+  --color-ok: var(--ok); --color-ok-ink: var(--ok-ink); --color-ok-wash: var(--ok-wash);
+  --color-emerging: var(--emerging); --color-emerging-ink: var(--emerging-ink); --color-emerging-wash: var(--emerging-wash);
+  --color-high: var(--high); --color-high-ink: var(--high-ink); --color-high-wash: var(--high-wash);
+  --color-critical: var(--critical); --color-critical-ink: var(--critical-ink); --color-critical-wash: var(--critical-wash);
+  --font-sans: "Geist Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg text-ink font-sans text-[13px] leading-[1.45] antialiased; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
+  h1, h2, h3 { text-wrap: balance; }
+  table { font-variant-numeric: tabular-nums; }
+  ::selection { background: color-mix(in oklab, var(--teal) 28%, transparent); }
+}
+
+@utility num { font-variant-numeric: tabular-nums; }
+@utility thin-scroll { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+.recharts-wrapper *:focus { outline: none; }
+.recharts-text { font-size: 11px; font-variant-numeric: tabular-nums; }
+
+@keyframes overlay-in { from { opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(4px) scale(0.985); } }
+@keyframes drawer-in { from { transform: translateX(24px); opacity: 0; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.anim-overlay { animation: overlay-in 140ms ease-out; }
+.anim-pop { animation: pop-in 150ms var(--ease-out-soft); }
+.anim-drawer { animation: drawer-in 220ms var(--ease-out-soft); }
+.skeleton { background: linear-gradient(90deg, var(--sunken) 25%, var(--line) 50%, var(--sunken) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .print-root, .print-root > div { display: block !important; height: auto !important; }
+  tr, .recharts-wrapper { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .print-area { position: static !important; overflow: visible !important; height: auto !important; padding: 0 !important; }
+}

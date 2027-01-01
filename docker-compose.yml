@@ -1,0 +1,6 @@
+services:
+  npalert:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      NPALERT_DEMO_MODE: "1"
