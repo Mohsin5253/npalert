@@ -13,6 +13,25 @@ backend/ml/        train.py     artifacts/ (the trained model)
 frontend/src/      lib/ (logic)   ui/ (shared parts)   pages/   landing/   demo/
 ```
 
+## System architecture
+
+The same picture is animated in scene 9 of the Jury Demo.
+
+```
+Browser (React)          upload screen                         call list and approval
+      |  CSV file                                                       ^ JSON
+      v                                                                 |
+Server (FastAPI)   role check -> row checks -> 13 inputs -> score + reasons -> action + message
+      |                                                     ^
+      v                                   model files (trained once on simulated loans)
+Data (SQLite)      loans, scores, signals, cases, audit log
+```
+
+**Why three layers.** The browser only shows things, the server decides what is allowed and does the work, and the database remembers. You can change one without rewriting the others: to move from SQLite to Postgres you change the data layer, and the screens do not notice.
+
+**Laptop:** one Python process serves both the screens and the API on `localhost:8000`.
+**Online:** Vercel serves the screens and passes `/api` calls to the Python server on Render (`vercel.json`). The browser sees one address, so the login cookie still works.
+
 ## 1. Simulated borrowers: `simulate.py`
 
 **Idea.** Each borrower has a cash buffer. Every month income comes in, living costs and EMIs go out. A shock (falling sales, an extra loan, a hospital bill) drains the buffer.

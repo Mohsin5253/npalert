@@ -15,6 +15,7 @@ import { plainSummary } from '../pages/Borrower'
 import { sampleFile, uploadFile } from '../pages/Import'
 import { DECK_IDS } from '../pages/Queue'
 import { Logo } from '../shell/Logo'
+import { Architecture } from '../ui/Architecture'
 import { Button, Failed, IconButton, Loading, Notice, Panel, Tabs } from '../ui/kit'
 import { PaymentStory } from '../ui/Lifecycle'
 import { Pipeline } from '../ui/Pipeline'
@@ -32,6 +33,7 @@ const SCENES = [
   { name: 'A person decides', say: 'NPAlert suggests reviewing a 10-day extension and drafts the message in Hindi, Marathi or English. Edit a word, send it for approval, then approve. Nothing moves without this step.' },
   { name: 'The case', say: 'The same case now carries the reasons, the decision and a follow-up date. Every step is logged with the person, the time and the model version.' },
   { name: 'The business case', say: 'Ten thousand loans cost the lender ₹3.6 lakh a year. If early calls prevent 15% of overdue loss, that saves 2.2 times the fee in a calm year and 8.4 times in a stress year. The 15% is our assumption. A pilot will test it. If asked about the market: ₹371 crore a year across India, and our first goal is 50 lenders.' },
+  { name: 'System architecture', say: 'Here is the whole system. The browser shows the screens, one Python server does the work, and one SQLite file keeps the records. Follow Asha\'s loan. The server checks who is asking, checks the row, turns the loan into 13 numbers, scores it, explains it and suggests an action. Then a person approves. On a laptop, no borrower data leaves the machine.' },
   { name: 'Under the hood', say: 'LightGBM for the score, SHAP for the reasons, and it runs on this laptop with no internet. Our AUC goal on real data is 0.75. We have not measured that yet, and we say so. The lender can pause the model at any time.' },
   { name: 'What sets us apart', say: 'Early warning already exists, and we do not pretend otherwise. We sell one thing: the call list, ranked by rupees, from a CSV. To prove it we need one NBFC to share 12 months of anonymised repayment data. Thank you.' },
 ]
@@ -146,6 +148,8 @@ function SceneCase({ s, set, back }: { s: DemoState; set: (p: Partial<DemoState>
 
 const SceneMoney = () => <><Head title="₹3 per loan, per month.">For 10,000 loans the fee is ₹3.6 lakh a year. It pays for itself by preventing 6.9% of overdue loss in a calm year.</Head><Panel><RoiCalculator big /></Panel><div className="mt-7 text-sm"><BusinessModel /></div></>
 
+const SceneArchitecture = () => <><Head title="One server, one database, no paid service.">Follow Asha's loan through eight steps. Select any box to hear more about it.</Head><Architecture /></>
+
 function SceneTech() {
   const { data } = useModel()
   const m = data?.card.metrics
@@ -208,7 +212,7 @@ function Stage() {
   }, [at, go, toggleFull])
   useEffect(() => { void client.prefetchQuery({ queryKey: ['loan', '4217'], queryFn: () => api('/loans/4217') }) }, [client])
 
-  const scene = [<SceneProblem />, <SceneImport s={state} set={set} />, <SceneDetect />, <SceneWhy />, <SceneRank />, <SceneDecide s={state} set={set} next={() => go(6)} />, <SceneCase s={state} set={set} back={() => go(5)} />, <SceneMoney />, <SceneTech />, <SceneEnd exit={exit} />][at]
+  const scene = [<SceneProblem />, <SceneImport s={state} set={set} />, <SceneDetect />, <SceneWhy />, <SceneRank />, <SceneDecide s={state} set={set} next={() => go(6)} />, <SceneCase s={state} set={set} back={() => go(5)} />, <SceneMoney />, <SceneArchitecture />, <SceneTech />, <SceneEnd exit={exit} />][at]
   return (
     <div className="flex h-dvh flex-col bg-bg">
       <header className="flex h-14 shrink-0 items-center gap-3 border-b border-line bg-surface px-3 sm:gap-5 sm:px-6">

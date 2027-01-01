@@ -30,7 +30,9 @@ In scene 2 press **Upload and process**. In scene 6 open the case, send it for a
 
 https://npalert.onrender.com runs on Render's free plan. It sleeps after about 15 minutes without visitors, and the next visit then takes up to a minute to load. Each visitor gets a private copy of the demo data. **Use the laptop version for the jury**, and the link for sharing.
 
-To update it, push to the `main` branch on GitHub, then open the npalert service on dashboard.render.com and choose **Manual Deploy**. Settings are in `render.yaml`.
+https://npalert.vercel.app is the same app with the screens on Vercel. It passes `/api` calls to the Render server, so it wakes just as slowly after a quiet spell. Settings are in `vercel.json`.
+
+To update them, push to the `main` branch on GitHub. Vercel deploys by itself. For Render, open the npalert service on dashboard.render.com and choose **Manual Deploy**. Settings are in `render.yaml`.
 
 ## Sign in
 
