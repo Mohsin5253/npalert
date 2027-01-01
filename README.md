@@ -30,7 +30,7 @@ In scene 2 press **Upload and process**. In scene 6 open the case, send it for a
 
 https://npalert.onrender.com runs on Render's free plan. It sleeps after about 15 minutes without visitors, and the next visit then takes up to a minute to load. Each visitor gets a private copy of the demo data. **Use the laptop version for the jury**, and the link for sharing.
 
-Pushing to the `main` branch on GitHub updates it. Settings are in `render.yaml`.
+To update it, push to the `main` branch on GitHub, then open the npalert service on dashboard.render.com and choose **Manual Deploy**. Settings are in `render.yaml`.
 
 ## Sign in
 
