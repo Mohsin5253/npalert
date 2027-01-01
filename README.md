@@ -26,6 +26,12 @@ The first start installs six free Python packages and needs internet. **Do this 
 
 In scene 2 press **Upload and process**. In scene 6 open the case, send it for approval and approve it. In scene 7 schedule the follow-up. Everything else moves on its own.
 
+## Online copy
+
+https://npalert.onrender.com runs on Render's free plan. It sleeps after about 15 minutes without visitors, and the next visit then takes up to a minute to load. Each visitor gets a private copy of the demo data. **Use the laptop version for the jury**, and the link for sharing.
+
+Pushing to the `main` branch on GitHub updates it. Settings are in `render.yaml`.
+
 ## Sign in
 
 The sign-in page lets you pick a role with one click. Usernames also work, with the password `npalert-demo`:
@@ -45,7 +51,7 @@ The four loans from the pitch deck are scored by the same model as all others. T
 ## Change or rebuild it
 
 ```bash
-# tests (24 backend, 7 frontend)
+# tests (28 backend, 7 frontend)
 pip install -r backend/requirements-ml.txt      # on a Mac, first: brew install libomp
 cd backend && python -m pytest
 cd frontend && npm install && npm test
